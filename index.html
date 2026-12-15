@@ -60,8 +60,6 @@ h3{font-size:14px;margin:20px 0 8px}.seg{display:flex;gap:8px}.seg button{flex:1
 <section id="v-code"><p class="mu">…</p></section>
 <section id="v-search" hidden><input id="q" type="search" enterkeyhint="search" autocomplete="off"><div id="res"></div></section>
 <section id="v-fav" hidden></section>
-<section id="v-ai" hidden><div id="warn" hidden></div><div id="log"></div>
-<form id="ask"><input id="ai-q" autocomplete="off"><button id="ai-s"></button></form></section>
 <section id="v-set" hidden></section>
 </main>
 <nav id="nav"></nav>
@@ -69,12 +67,10 @@ h3{font-size:14px;margin:20px 0 8px}.seg{display:flex;gap:8px}.seg button{flex:1
 <div class="rt"><button id="x">✕</button><span id="rn" class="mu"></span><button id="fv"></button></div>
 <div class="rbody"><div id="rb"></div>
 <div class="acts"><button id="cp"></button><button id="sh"></button></div>
-<div class="acts"><button id="ex"></button><button id="tm"></button><button id="te"></button></div>
-<div id="out"></div></div>
+</div>
 <div class="pn"><button id="pv"></button><button id="nx"></button></div>
 </div>
 <script>
-const AI_URL=''; // ← collez ici l'adresse de votre Worker Cloudflare (voir worker.js)
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const T={
 fr:{app:'Code du travail',sub:'Madagascar · Loi n° 2024-014',code:'Sommaire',search:'Recherche',fav:'Favoris',ai:'Assistant',set:'Réglages',ph:'Mot-clé ou n° d’article',none:'Aucun résultat.',nofav:'Touchez ♡ dans un article pour le retrouver ici.',art:'Article',arts:'articles',copy:'Copier',share:'Partager',explain:'Expliquer simplement',tr:'Traduire :',off:'Hors ligne : cette fonction demande internet.',on:'En ligne',offl:'Hors ligne',noai:'L’assistant n’est pas encore configuré.',wait:'Un instant…',err:'Une erreur est survenue. Réessayez.',mt:'Texte généré par IA, non officiel. Seul le texte en français fait foi.',askph:'Posez votre question…',send:'Envoyer',hi:'Posez une question en français, malgache ou anglais. Je réponds à partir des articles du Code.',lang:'Langue',size:'Taille du texte',theme:'Thème',auto:'Auto',light:'Clair',dark:'Sombre',about:'À propos',disc:'Application d’information : elle ne remplace ni le texte publié au Journal officiel, ni l’avis d’un juriste ou de l’Inspection du travail. Certains points dépendent de décrets d’application (salaires minimums, jours fériés…). Seul le texte officiel en français fait foi.',src:'Source : Loi n° 2024-014 du 14 août 2024 portant Code du travail.',copied:'Copié',prev:'‹ Précédent',next:'Suivant ›',close:'Fermer'},
@@ -98,15 +94,13 @@ function find(q,n=30){const nq=norm(q),m=nq.match(/\d+/);
 function ui(){const h=document.documentElement,dk=S.th==='dark'||(S.th==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
  h.lang=S.lang;h.dataset.theme=dk?'dark':'light';h.style.setProperty('--fs',S.fs+'px');
  $('#h1').innerHTML=`${esc(t('app'))}<small>${esc(t('sub'))}</small>`;
- $('#q').placeholder=t('ph');$('#ai-q').placeholder=t('askph');$('#ai-s').textContent=t('send');
+ $('#q').placeholder=t('ph');
  $('#x').setAttribute('aria-label',t('close'));
- [['cp','copy'],['sh','share'],['ex','explain'],['pv','prev'],['nx','next']].forEach(([i,k])=>$('#'+i).textContent=t(k));
- $('#tm').textContent=t('tr')+' MG';$('#te').textContent=t('tr')+' EN';
- $('#log').innerHTML='';bub('a',t('hi'));net();show(tab);if(A.length)toc()}
-function net(){const n=$('#net'),on=navigator.onLine;n.textContent=t(on?'on':'offl');n.className=on?'':'off';
- const w=$('#warn');w.hidden=on&&!!AI_URL;w.textContent=AI_URL?t('off'):t('noai');$('#ai-q').disabled=$('#ai-s').disabled=!AI_URL||!on}
-function show(k){tab=k;['code','search','fav','ai','set'].forEach(x=>$('#v-'+x).hidden=x!==k);
- $('#nav').innerHTML=['code','search','fav','ai','set'].map(x=>`<button data-t="${x}" aria-current="${x===k}">${esc(t(x))}</button>`).join('');
+ [['cp','copy'],['sh','share'],['pv','prev'],['nx','next']].forEach(([i,k])=>$('#'+i).textContent=t(k));
+  net();show(tab);if(A.length)toc()}
+function net(){const n=$('#net'),on=navigator.onLine;n.textContent=t(on?'on':'offl');n.className=on?'':'off'}
+function show(k){tab=k;['code','search','fav','set'].forEach(x=>$('#v-'+x).hidden=x!==k);
+ $('#nav').innerHTML=['code','search','fav','set'].map(x=>`<button data-t="${x}" aria-current="${x===k}">${esc(t(x))}</button>`).join('');
  if(k==='fav')favs();if(k==='set')sets();$('main').scrollTop=0}
 
 function toc(){const g=(a,f)=>[...new Set(a.map(f))];
@@ -129,7 +123,7 @@ function sets(){const L={fr:'Français',mg:'Malagasy',en:'English'};
 function view(n,push=true){if(n<1||n>A.length)return;cur=n;const a=A[n-1],r=$('#rd');
  if(push&&r.hidden)history.pushState({r:1},'');r.hidden=false;
  $('#rb').innerHTML=`<p class="bc">${esc([a.t,a.c,a.s].filter(Boolean).join(' › '))}</p><h2>${esc(t('art'))} ${n}</h2>`+a.x.split('\n').map(p=>`<p>${esc(p)}</p>`).join('');
- $('#rn').textContent=n+' / '+A.length;$('#out').textContent='';
+ $('#rn').textContent=n+' / '+A.length;
  const f=S.fav.includes(n);$('#fv').textContent=f?'♥':'♡';$('#fv').setAttribute('aria-pressed',f);r.querySelector('.rbody').scrollTop=0}
 $('#x').onclick=()=>history.back();addEventListener('popstate',()=>$('#rd').hidden=true);
 $('#pv').onclick=()=>view(cur-1,0);$('#nx').onclick=()=>view(cur+1,0);
@@ -138,19 +132,6 @@ const txt=()=>`${t('art')} ${cur} — ${t('app')} (Loi 2024-014)\n\n${A[cur-1].x
 $('#cp').onclick=()=>navigator.clipboard?.writeText(txt()).then(()=>toast(t('copied')));
 $('#sh').onclick=()=>navigator.share?navigator.share({title:`${t('art')} ${cur}`,text:txt()}).catch(()=>{}):$('#cp').click();
 
-async function api(b){const r=await fetch(AI_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw 0;return(await r.json()).text}
-const gate=o=>!AI_URL?(o(t('noai')),1):!navigator.onLine?(o(t('off')),1):0;
-async function tool(mode,lang){const o=$('#out'),n=cur;if(gate(m=>o.textContent=m))return;o.textContent=t('wait');
- try{const r=await api({mode,lang,n,x:A[n-1].x});if(n===cur)o.textContent=r+'\n\n'+t('mt')}catch{o.textContent=t('err')}}
-$('#ex').onclick=()=>tool('explain',S.lang);$('#tm').onclick=()=>tool('translate','mg');$('#te').onclick=()=>tool('translate','en');
-
-const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(Article|Andininy|Art\.)\s*(\d{1,3})/gi,(m,a,n)=>+n>=1&&+n<=395?`<a href="#" data-n="${n}">${m}</a>`:m).replace(/\n/g,'<br>');
-function bub(r,s){const d=document.createElement('div');d.className='b '+r;d.innerHTML=fmt(s);$('#log').append(d);d.scrollIntoView({block:'end'});return d}
-$('#ask').onsubmit=async e=>{e.preventDefault();const i=$('#ai-q'),q=i.value.trim();if(!q||busy)return;
- if(gate(m=>bub('a',m)))return;i.value='';bub('u',q);const d=bub('a',t('wait'));busy=1;
- try{const kw=S.lang==='fr'?q:await api({mode:'kw',q}),ctx=find(kw+' '+q,6).map(a=>({n:a.n,x:a.x.slice(0,1400)})),
-  ans=await api({mode:'chat',q,lang:S.lang,ctx,h:hist.slice(-6)});hist.push({role:'user',content:q},{role:'assistant',content:ans});d.innerHTML=fmt(ans)}
- catch{d.textContent=t('err')}busy=0};
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-n],[data-l],[data-th]');if(!b)return;const d=b.dataset;
  if(d.t)show(d.t);else if(d.n){e.preventDefault();view(+d.n)}
