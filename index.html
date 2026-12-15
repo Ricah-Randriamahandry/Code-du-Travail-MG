@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Code du travail · Madagascar</title>
+<meta name="theme-color" content="#0E7A43">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#F7F8F4;--sf:#fff;--tx:#14201A;--mu:#5B6B62;--ln:#DCE3DB;--g:#0E7A43;--r:#D8362C;--fs:17px;color-scheme:light}
+:root[data-theme=dark]{--bg:#0D1512;--sf:#15201B;--tx:#E7EEE9;--mu:#92A399;--ln:#25342D;--g:#4CC184;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+body:before{content:"";height:4px;background:linear-gradient(90deg,var(--r) 50%,var(--g) 50%)}
+header{padding:10px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--ln)}
+h1{font-size:19px;margin:0;flex:1;line-height:1.2}h1 small{display:block;font-size:12px;font-weight:400;color:var(--mu)}
+#net{font-size:12px;color:var(--mu)}#net:before{content:"●";color:var(--g);margin-right:4px}#net.off:before{color:var(--r)}
+main{flex:1;overflow-y:auto;padding:14px 16px 24px}
+nav{display:flex;border-top:1px solid var(--ln);background:var(--sf);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:12px 2px;color:var(--mu);font:inherit;font-size:13px}
+nav button[aria-current=true]{color:var(--g);font-weight:700;box-shadow:inset 0 2px var(--g)}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+details{border-bottom:1px solid var(--ln)}summary{cursor:pointer;padding:12px 0;list-style:none;display:flex;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary i{font:700 22px Georgia,serif;font-style:normal;color:var(--g);min-width:44px}
+summary span{flex:1;font-size:14px;font-weight:600}summary small{display:block;font-weight:400;color:var(--mu)}
+details.ch{border:0;margin-left:56px}details.ch>summary{padding:8px 0;font-size:14px;color:var(--mu)}
+details.ch>summary:before{content:"▸";color:var(--g)}details.ch[open]>summary:before{content:"▾"}
+.sc p{margin:8px 0 4px;font-size:13px;color:var(--mu)}
+.chip{min-width:44px;height:40px;margin:0 6px 6px 0;border:1px solid var(--ln);background:var(--sf);border-radius:8px}
+.chip:active,.row:active{background:var(--ln)}
+input[type=search],#ai-q{width:100%;padding:12px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--sf)}
+.row{display:block;width:100%;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin-top:10px}
+.row small,.mu{display:block;color:var(--mu);font-size:12px}.row span{display:block;font-size:14px;margin-top:4px}
+#warn{background:var(--sf);border:1px solid var(--r);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:14px}
+#log{padding-bottom:70px}.b{max-width:90%;margin:10px 0;padding:10px 12px;border-radius:14px;font-size:15px;overflow-wrap:anywhere}
+.b.u{margin-left:auto;background:var(--g);color:#fff}.b.a{background:var(--sf);border:1px solid var(--ln)}.b a{color:var(--g);font-weight:700}
+#ask{position:sticky;bottom:0;display:flex;gap:8px;background:var(--bg);padding:8px 0}
+#ask button,.acts button,.seg button,.pn button{padding:10px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--sf)}
+#ask button{background:var(--g);color:#fff;border-color:var(--g)}
+h3{font-size:14px;margin:20px 0 8px}.seg{display:flex;gap:8px}.seg button{flex:1}.seg [aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+#rd{position:fixed;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.rt{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--ln)}
+.rt button{background:none;border:0;font-size:24px;padding:4px 12px;color:var(--r)}.rt #x{color:var(--tx)}
+.rbody{flex:1;overflow-y:auto;padding:16px 18px 24px;max-width:70ch;margin:0 auto;width:100%}
+.bc{font-size:12px;color:var(--mu)}h2{font:700 26px Georgia,serif;margin:6px 0 12px}
+#rb p:not(.bc){font:var(--fs)/1.7 Charter,Georgia,serif;margin:0 0 .8em}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#out{white-space:pre-wrap;margin-top:14px;padding:12px;border-left:3px solid var(--g);background:var(--sf);font-size:15px}#out:empty{display:none}
+.pn{display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--ln)}.pn button{flex:1}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:20px;font-size:14px;z-index:9}
+</style>
+</head>
+<body>
+<header><h1 id="h1"></h1><span id="net"></span></header>
+<main>
+<section id="v-code"><p class="mu">…</p></section>
+<section id="v-search" hidden><input id="q" type="search" enterkeyhint="search" autocomplete="off"><div id="res"></div></section>
+<section id="v-fav" hidden></section>
+<section id="v-ai" hidden><div id="warn" hidden></div><div id="log"></div>
+<form id="ask"><input id="ai-q" autocomplete="off"><button id="ai-s"></button></form></section>
+<section id="v-set" hidden></section>
+</main>
+<nav id="nav"></nav>
+<div id="rd" hidden role="dialog" aria-modal="true">
+<div class="rt"><button id="x">✕</button><span id="rn" class="mu"></span><button id="fv"></button></div>
+<div class="rbody"><div id="rb"></div>
+<div class="acts"><button id="cp"></button><button id="sh"></button></div>
+<div class="acts"><button id="ex"></button><button id="tm"></button><button id="te"></button></div>
+<div id="out"></div></div>
+<div class="pn"><button id="pv"></button><button id="nx"></button></div>
+</div>
+<script>
+const AI_URL=''; // ← collez ici l'adresse de votre Worker Cloudflare (voir worker.js)
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T={
+fr:{app:'Code du travail',sub:'Madagascar · Loi n° 2024-014',code:'Sommaire',search:'Recherche',fav:'Favoris',ai:'Assistant',set:'Réglages',ph:'Mot-clé ou n° d’article',none:'Aucun résultat.',nofav:'Touchez ♡ dans un article pour le retrouver ici.',art:'Article',arts:'articles',copy:'Copier',share:'Partager',explain:'Expliquer simplement',tr:'Traduire :',off:'Hors ligne : cette fonction demande internet.',on:'En ligne',offl:'Hors ligne',noai:'L’assistant n’est pas encore configuré.',wait:'Un instant…',err:'Une erreur est survenue. Réessayez.',mt:'Texte généré par IA, non officiel. Seul le texte en français fait foi.',askph:'Posez votre question…',send:'Envoyer',hi:'Posez une question en français, malgache ou anglais. Je réponds à partir des articles du Code.',lang:'Langue',size:'Taille du texte',theme:'Thème',auto:'Auto',light:'Clair',dark:'Sombre',about:'À propos',disc:'Application d’information : elle ne remplace ni le texte publié au Journal officiel, ni l’avis d’un juriste ou de l’Inspection du travail. Certains points dépendent de décrets d’application (salaires minimums, jours fériés…). Seul le texte officiel en français fait foi.',src:'Source : Loi n° 2024-014 du 14 août 2024 portant Code du travail.',copied:'Copié',prev:'‹ Précédent',next:'Suivant ›',close:'Fermer'},
+mg:{app:'Kaody momba ny Asa',sub:'Madagasikara · Lalàna laharana 2024-014',code:'Votoatiny',search:'Karoka',fav:'Tiana',ai:'Mpanampy',set:'Fandrindrana',ph:'Teny na laharan’andininy',none:'Tsy nahita valiny.',nofav:'Tsindrio ny ♡ ao amin’ny andininy iray mba hitahiry azy eto.',art:'Andininy',arts:'andininy',copy:'Dikao',share:'Zarao',explain:'Hazavao amin’ny teny mora',tr:'Adika :',off:'Tsy misy aterineto: mila aterineto ity.',on:'Misy aterineto',offl:'Tsy misy aterineto',noai:'Mbola tsy voalamina ny mpanampy.',wait:'Andraso kely…',err:'Nisy tsy fetezana. Andramo indray.',mt:'Novokarin’ny AI ity, tsy ofisialy. Ny lahatsoratra amin’ny teny frantsay ihany no manan-kery.',askph:'Manontania…',send:'Alefa',hi:'Manontania amin’ny teny malagasy, frantsay na anglisy. Hamaly aho mifototra amin’ny andininy ao amin’ny Kaody.',lang:'Fiteny',size:'Haben’ny soratra',theme:'Endrika',auto:'Ho azy',light:'Mazava',dark:'Maizina',about:'Momba',disc:'Fampahalalana fotsiny ity rindrambaiko ity. Tsy misolo ny lahatsoratra navoaka tao amin’ny Gazety Ofisialy izy, na ny torohevitry ny mpahay lalàna na ny Fitsirihana ny Asa. Misy zavatra miankina amin’ny didim-panjakana fampiharana (karama farany ambany, andro fiatoana…). Ny lahatsoratra ofisialy amin’ny teny frantsay ihany no manan-kery.',src:'Loharano: Lalàna laharana 2024-014 tamin’ny 14 Aogositra 2024 (Kaody momba ny Asa).',copied:'Voadika',prev:'‹ Teo aloha',next:'Manaraka ›',close:'Hidio'},
+en:{app:'Labour Code',sub:'Madagascar · Law no. 2024-014',code:'Contents',search:'Search',fav:'Saved',ai:'Assistant',set:'Settings',ph:'Keyword or article no.',none:'No results.',nofav:'Tap ♡ in an article to find it here.',art:'Article',arts:'articles',copy:'Copy',share:'Share',explain:'Explain simply',tr:'Translate:',off:'Offline: this feature needs internet.',on:'Online',offl:'Offline',noai:'The assistant is not set up yet.',wait:'One moment…',err:'Something went wrong. Please try again.',mt:'AI-generated, unofficial. Only the French text is authoritative.',askph:'Ask your question…',send:'Send',hi:'Ask in French, Malagasy or English. I answer from the articles of the Code.',lang:'Language',size:'Text size',theme:'Theme',auto:'Auto',light:'Light',dark:'Dark',about:'About',disc:'Information app: it does not replace the text published in the Official Gazette, nor advice from a lawyer or the Labour Inspectorate. Some points depend on implementing decrees (minimum wages, public holidays…). Only the official French text is authoritative.',src:'Source: Law no. 2024-014 of 14 August 2024 on the Labour Code.',copied:'Copied',prev:'‹ Previous',next:'Next ›',close:'Close'}};
+const SW=new Set('le la les des du une est sont pour par sur dans avec ces son ses leur leurs pas que qui quoi quel quelle aux est ete etre cette comme faire peut puis'.split(' '));
+let S={lang:'fr',fs:17,th:'auto',fav:[]},A=[],IDX=[],hist=[],cur=0,tab='code',busy=0;
+try{Object.assign(S,JSON.parse(localStorage.getItem('ct')||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem('ct',JSON.stringify(S))}catch{}},t=k=>T[S.lang][k]||T.fr[k];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const toast=m=>{const d=document.createElement('div');d.id='toast';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),1600)};
+
+function find(q,n=30){const nq=norm(q),m=nq.match(/\d+/);
+ const terms=[...new Set(nq.split(/[^a-z0-9]+/).filter(w=>w.length>2&&!SW.has(w)&&!/^\d+$/.test(w)).map(w=>w.length>4?w.slice(0,-1):w))];
+ const num=m&&(/art|andininy/.test(nq)||/^\s*\d+\s*$/.test(q))?+m[0]:0,r=[];
+ A.forEach((a,i)=>{let s=num&&a.n===num?1000:0;const x=IDX[i];
+  for(const w of terms){let c=0,p=-1;while(c<5&&(p=x.b.indexOf(w,p+1))>=0)c++;s+=c;if(x.h.includes(w))s+=3}
+  if(s)r.push([s,a])});
+ return r.sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1])}
+
+function ui(){const h=document.documentElement,dk=S.th==='dark'||(S.th==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+ h.lang=S.lang;h.dataset.theme=dk?'dark':'light';h.style.setProperty('--fs',S.fs+'px');
+ $('#h1').innerHTML=`${esc(t('app'))}<small>${esc(t('sub'))}</small>`;
+ $('#q').placeholder=t('ph');$('#ai-q').placeholder=t('askph');$('#ai-s').textContent=t('send');
+ $('#x').setAttribute('aria-label',t('close'));
+ [['cp','copy'],['sh','share'],['ex','explain'],['pv','prev'],['nx','next']].forEach(([i,k])=>$('#'+i).textContent=t(k));
+ $('#tm').textContent=t('tr')+' MG';$('#te').textContent=t('tr')+' EN';
+ $('#log').innerHTML='';bub('a',t('hi'));net();show(tab);if(A.length)toc()}
+function net(){const n=$('#net'),on=navigator.onLine;n.textContent=t(on?'on':'offl');n.className=on?'':'off';
+ const w=$('#warn');w.hidden=on&&!!AI_URL;w.textContent=AI_URL?t('off'):t('noai')}
+function show(k){tab=k;['code','search','fav','ai','set'].forEach(x=>$('#v-'+x).hidden=x!==k);
+ $('#nav').innerHTML=['code','search','fav','ai','set'].map(x=>`<button data-t="${x}" aria-current="${x===k}">${esc(t(x))}</button>`).join('');
+ if(k==='fav')favs();if(k==='set')sets();$('main').scrollTop=0}
+
+function toc(){const g=(a,f)=>[...new Set(a.map(f))];
+ $('#v-code').innerHTML=g(A,a=>a.t).map(tt=>{const as=A.filter(a=>a.t===tt),[lb,...r]=tt.split(' : ');
+  return `<details><summary><i>${lb.slice(6)}</i><span>${esc(r.join(' : '))}<small>${as.length} ${esc(t('arts'))}</small></span></summary>`+
+  g(as,a=>a.c).map(c=>{const cs=as.filter(a=>a.c===c);return `<details class="ch"><summary>${esc(c||t('arts'))}</summary>`+
+   g(cs,a=>a.s).map(s=>`<div class="sc">${s?`<p>${esc(s)}</p>`:''}${cs.filter(a=>a.s===s).map(a=>`<button class="chip" data-n="${a.n}">${a.n}</button>`).join('')}</div>`).join('')+'</details>'}).join('')+'</details>'}).join('')}
+function row(a,q){let sn=a.x;if(q){const w=norm(q).split(/\W+/).find(w=>w.length>2),p=w?norm(a.x).indexOf(w):-1;if(p>60)sn='…'+a.x.slice(p-50)}
+ return `<button class="row" data-n="${a.n}"><b>${esc(t('art'))} ${a.n}</b><small>${esc(a.c||a.t)}</small><span>${esc(sn.slice(0,150))}</span></button>`}
+$('#q').oninput=e=>{const q=e.target.value.trim();if(q.length<2&&!/^\d+$/.test(q))return $('#res').innerHTML='';
+ const r=find(q);$('#res').innerHTML=r.length?r.map(a=>row(a,q)).join(''):`<p class="mu">${esc(t('none'))}</p>`};
+function favs(){const f=[...S.fav].sort((a,b)=>a-b).map(n=>A[n-1]).filter(Boolean);
+ $('#v-fav').innerHTML=f.length?f.map(a=>row(a)).join(''):`<p class="mu">${esc(t('nofav'))}</p>`}
+function sets(){const L={fr:'Français',mg:'Malagasy',en:'English'};
+ $('#v-set').innerHTML=`<h3>${esc(t('lang'))}</h3><div class="seg">${Object.keys(L).map(l=>`<button data-l="${l}" aria-pressed="${S.lang===l}">${L[l]}</button>`).join('')}</div>
+ <h3>${esc(t('size'))}</h3><input type="range" id="fs" min="15" max="24" value="${S.fs}" style="width:100%">
+ <h3>${esc(t('theme'))}</h3><div class="seg">${['auto','light','dark'].map(k=>`<button data-th="${k}" aria-pressed="${S.th===k}">${esc(t(k))}</button>`).join('')}</div>
+ <h3>${esc(t('about'))}</h3><p style="font-size:14px">${esc(t('disc'))}</p><p class="mu">${esc(t('src'))}</p>`}
+
+function view(n,push=true){if(n<1||n>A.length)return;cur=n;const a=A[n-1],r=$('#rd');
+ if(push&&r.hidden)history.pushState({r:1},'');r.hidden=false;
+ $('#rb').innerHTML=`<p class="bc">${esc([a.t,a.c,a.s].filter(Boolean).join(' › '))}</p><h2>${esc(t('art'))} ${n}</h2>`+a.x.split('\n').map(p=>`<p>${esc(p)}</p>`).join('');
+ $('#rn').textContent=n+' / '+A.length;$('#out').textContent='';
+ const f=S.fav.includes(n);$('#fv').textContent=f?'♥':'♡';$('#fv').setAttribute('aria-pressed',f);r.querySelector('.rbody').scrollTop=0}
+$('#x').onclick=()=>history.back();addEventListener('popstate',()=>$('#rd').hidden=true);
+$('#pv').onclick=()=>view(cur-1,0);$('#nx').onclick=()=>view(cur+1,0);
+$('#fv').onclick=()=>{const i=S.fav.indexOf(cur);i<0?S.fav.push(cur):S.fav.splice(i,1);save();view(cur,0)};
+const txt=()=>`${t('art')} ${cur} — ${t('app')} (Loi 2024-014)\n\n${A[cur-1].x}`;
+$('#cp').onclick=()=>navigator.clipboard?.writeText(txt()).then(()=>toast(t('copied')));
+$('#sh').onclick=()=>navigator.share?navigator.share({title:`${t('art')} ${cur}`,text:txt()}).catch(()=>{}):$('#cp').click();
+
+async function api(b){const r=await fetch(AI_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw 0;return(await r.json()).text}
+const gate=o=>!AI_URL?(o(t('noai')),1):!navigator.onLine?(o(t('off')),1):0;
+async function tool(mode,lang){const o=$('#out'),n=cur;if(gate(m=>o.textContent=m))return;o.textContent=t('wait');
+ try{const r=await api({mode,lang,n,x:A[n-1].x});if(n===cur)o.textContent=r+'\n\n'+t('mt')}catch{o.textContent=t('err')}}
+$('#ex').onclick=()=>tool('explain',S.lang);$('#tm').onclick=()=>tool('translate','mg');$('#te').onclick=()=>tool('translate','en');
+
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(Article|Andininy|Art\.)\s*(\d{1,3})/gi,(m,a,n)=>+n>=1&&+n<=395?`<a href="#" data-n="${n}">${m}</a>`:m).replace(/\n/g,'<br>');
+function bub(r,s){const d=document.createElement('div');d.className='b '+r;d.innerHTML=fmt(s);$('#log').append(d);d.scrollIntoView({block:'end'});return d}
+$('#ask').onsubmit=async e=>{e.preventDefault();const i=$('#ai-q'),q=i.value.trim();if(!q||busy)return;
+ if(gate(m=>bub('a',m)))return;i.value='';bub('u',q);const d=bub('a',t('wait'));busy=1;
+ try{const kw=S.lang==='fr'?q:await api({mode:'kw',q}),ctx=find(kw+' '+q,6).map(a=>({n:a.n,x:a.x.slice(0,1400)})),
+  ans=await api({mode:'chat',q,lang:S.lang,ctx,h:hist.slice(-6)});hist.push({role:'user',content:q},{role:'assistant',content:ans});d.innerHTML=fmt(ans)}
+ catch{d.textContent=t('err')}busy=0};
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-n],[data-l],[data-th]');if(!b)return;const d=b.dataset;
+ if(d.t)show(d.t);else if(d.n){e.preventDefault();view(+d.n)}
+ else if(d.l){S.lang=d.l;save();ui()}else if(d.th){S.th=d.th;save();ui()}});
+document.addEventListener('input',e=>{if(e.target.id==='fs'){S.fs=+e.target.value;save();document.documentElement.style.setProperty('--fs',S.fs+'px')}});
+addEventListener('online',net);addEventListener('offline',net);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+ui();
+fetch('code.json').then(r=>r.json()).then(d=>{A=d.arts;IDX=A.map(a=>({b:norm(a.x),h:norm(a.t+' '+a.c+' '+a.s)}));toc();if(tab==='fav')favs()}).catch(()=>$('#v-code').textContent=t('err'));
+</script>
+</body>
+</html>
